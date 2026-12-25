@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas, Pikachuu! 🎄⚡</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow-x: hidden;
+    font-family: "Trebuchet MS", system-ui, sans-serif;
+    color: #5b3150;
+    background: linear-gradient(160deg, #fff0f5 0%, #ffe5ed 42%, #e3f8ed 100%);
+    display: grid; place-items: center; padding: 28px 16px;
+  }
+  .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .snow span { position: absolute; top: -20px; color: white; opacity: .9;
+    animation: fall linear infinite; text-shadow: 0 1px 5px #d6a9c3; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+  .card {
+    width: min(100%, 510px); position: relative; text-align: center;
+    padding: 34px 25px 30px; border: 3px solid #fff;
+    border-radius: 32px; background: rgba(255,255,255,.83);
+    box-shadow: 0 18px 55px rgba(151,75,116,.18);
+  }
+  .garland { font-size: 24px; letter-spacing: 5px; }
+  .tag { display: inline-block; margin: 17px 0 8px; padding: 7px 14px;
+    border-radius: 99px; background: #e4f7e9; color: #39845c;
+    font-size: 12px; font-weight: 800; letter-spacing: 2px; }
+  h1 { margin: 8px 0; color: #d94f79; font-size: clamp(34px, 8vw, 48px); line-height: 1.08; }
+  .name { color: #e6a51a; text-shadow: 1px 2px 0 #fff0b5; }
+  .pokemon { font-size: 75px; margin: 10px 0 2px; filter: drop-shadow(0 7px 5px #e9c4a8); }
+  .message { font-size: 17px; line-height: 1.7; margin: 12px auto 18px; max-width: 390px; }
+  .wish { background: #fff5d9; border: 2px dashed #f1c65c; border-radius: 20px;
+    padding: 15px; margin: 18px 0; font-size: 15px; line-height: 1.65; }
+  button { border: 0; border-radius: 99px; padding: 14px 22px; cursor: pointer;
+    color: white; font-weight: 800; font-size: 15px;
+    background: linear-gradient(90deg, #ef7195, #e9aa34);
+    box-shadow: 0 7px 0 #d9827f; transition: transform .15s; }
+  button:active { transform: translateY(4px); box-shadow: 0 3px 0 #d9827f; }
+  #surprise { min-height: 32px; margin-top: 18px; color: #d94f79; font-weight: 800; }
+  .footer { margin-top: 20px; font-size: 13px; color: #9a7890; }
+  .sparkles { font-size: 22px; }
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="card">
+  <div class="garland">🎄 ✨ 🎀 ✨ 🎄</div>
+  <div class="tag">A LITTLE CHRISTMAS SURPRISE</div>
+  <div class="pokemon" aria-label="Pikachu">⚡🐭⚡</div>
+  <h1>Merry Christmas,<br><span class="name">Pikachuu!</span></h1>
+  <div class="sparkles">🎅🏻 ❄️ 🎁</div>
+  <p class="message">
+    Sending you a whole sleigh-full of hugs, happiness and Pokémon magic!
+    May your Christmas sparkle brighter than a Thunderbolt! 💛
+  </p>
+  <div class="wish">
+    <strong>From your Pokémon 💌</strong><br>
+    We hope your day is filled with yummy treats, cozy moments,
+    wonderful surprises and lots of reasons to smile.
+    You are the ⭐ of our Poké-world!
+  </div>
+  <button onclick="showSurprise()">Tap for a Pokémon surprise! ⚡</button>
+  <div id="surprise" aria-live="polite"></div>
+  <div class="footer">Made with 💛, Christmas magic & a little Pikachu energy</div>
+</main>
+<script>
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 32; i++) {
+    const flake = document.createElement('span');
+    flake.textContent = ['❄','✦','❅'][i % 3];
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.animationDuration = (6 + Math.random() * 9) + 's';
+    flake.style.animationDelay = (-Math.random() * 12) + 's';
+    flake.style.fontSize = (12 + Math.random() * 16) + 'px';
+    snow.appendChild(flake);
+  }
+  function showSurprise() {
+    document.getElementById('surprise').textContent =
+      'Pika Pika!! ⚡🎁 A big Christmas cheer just for you, Pikachuu! 💛';
+  }
+</script>
+</body>
+</html>
